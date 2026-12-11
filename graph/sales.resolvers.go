@@ -72,7 +72,8 @@ func (r *mutationResolver) CreateSale(ctx context.Context, input model.NewSale) 
 
 		priceType := "RETAIL"
 		unitPrice := retailPrice
-		if itemInput.Quantity >= float64(wholesaleMinQty) {
+		// A wholesale price of 0 means none was set, so the retail price applies.
+		if wholesalePrice > 0 && itemInput.Quantity >= float64(wholesaleMinQty) {
 			priceType = "WHOLESALE"
 			unitPrice = wholesalePrice
 		}
@@ -228,7 +229,8 @@ func (r *mutationResolver) UpdateSale(ctx context.Context, id string, input mode
 
 		priceType := "RETAIL"
 		unitPrice := retailPrice
-		if itemInput.Quantity >= float64(wholesaleMinQty) {
+		// A wholesale price of 0 means none was set, so the retail price applies.
+		if wholesalePrice > 0 && itemInput.Quantity >= float64(wholesaleMinQty) {
 			priceType = "WHOLESALE"
 			unitPrice = wholesalePrice
 		}
